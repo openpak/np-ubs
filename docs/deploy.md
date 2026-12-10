@@ -9,7 +9,7 @@ GOWORK=off go run -mod=vendor .
 Needs:
 
 - The core `saves` service (v0.5.0 or later): `NP_SAVES_URL` (e.g. `http://openpak-saves:20020`) and `NP_SAVES_KEY` (its `SAVES_INTERNAL_KEY`). No database of its own.
-- `NP_UBS_RESOURCE_KEY`: the 20-byte discovery signing key, vsh `firmware slot offset` XOR `0x7F` (resource key slot 9). Not in git.
+- `NP_UBS_RESOURCE_KEY`: 20-byte owner-local discovery signing key. Not in git.
 - `NP_TICKET_KEY` and the account core (`NP_CORE_ADDR`, `NP_CORE_KEY`), as for the other NP services.
 - np-account with `NP_UBS_URL=http://<np-ubs>:8536`: it forwards `/ubs/` and `/np/resource/ubstorage/` here and lifts its
   60 s read/write timeout for those paths (saves are large).
